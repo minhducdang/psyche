@@ -1,41 +1,40 @@
 <svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="bg" x1="120" y1="80" x2="1480" y2="1120" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#140F0E"/>
-      <stop offset="0.5" stop-color="#0F0B0B"/>
-      <stop offset="1" stop-color="#16100F"/>
+      <stop stop-color="#15100E"/>
+      <stop offset="0.5" stop-color="#0F0B0A"/>
+      <stop offset="1" stop-color="#17110F"/>
     </linearGradient>
 
-    <radialGradient id="leftGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(430 560) rotate(90) scale(420 320)">
-      <stop stop-color="#E8D8C7" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#E8D8C7" stop-opacity="0"/>
+    <radialGradient id="paperGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(500 610) rotate(90) scale(470 400)">
+      <stop stop-color="#F0DFC8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#F0DFC8" stop-opacity="0"/>
     </radialGradient>
-
-    <radialGradient id="rightGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1160 560) rotate(90) scale(460 340)">
-      <stop stop-color="#FBBF24" stop-opacity="0.12"/>
+    <radialGradient id="rightGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1170 620) rotate(90) scale(460 360)">
+      <stop stop-color="#FBBF24" stop-opacity="0.10"/>
       <stop offset="1" stop-color="#FBBF24" stop-opacity="0"/>
     </radialGradient>
-
-    <radialGradient id="mindGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 258) rotate(90) scale(100 100)">
-      <stop stop-color="#FFFFFF" stop-opacity="0.55"/>
+    <radialGradient id="mindGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 330) rotate(90) scale(110 110)">
+      <stop stop-color="#FFFFFF" stop-opacity="0.50"/>
       <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
-
-    <radialGradient id="heartGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 610) rotate(90) scale(90 90)">
-      <stop stop-color="#FB7185" stop-opacity="0.44"/>
+    <radialGradient id="heartGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 615) rotate(90) scale(95 95)">
+      <stop stop-color="#FB7185" stop-opacity="0.38"/>
       <stop offset="1" stop-color="#FB7185" stop-opacity="0"/>
     </radialGradient>
 
     <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="18" stdDeviation="26" flood-color="#000000" flood-opacity="0.35"/>
+      <feDropShadow dx="0" dy="18" stdDeviation="28" flood-color="#000000" flood-opacity="0.34"/>
     </filter>
-
     <filter id="nodeGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#FFFFFF" flood-opacity="0.16"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#FFFFFF" flood-opacity="0.13"/>
     </filter>
 
     <marker id="arrow" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto">
-      <path d="M2 2L12 8L2 14" stroke="#E7DDD4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M2 2L12 8L2 14" stroke="#EADFD4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </marker>
+    <marker id="arrowSoft" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto">
+      <path d="M2 2L12 8L2 14" stroke="#CDBCAA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </marker>
 
     <style>
@@ -43,100 +42,166 @@
       .subtitle { font: 400 23px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #D8CCC0; }
       .sidehead { font: 700 22px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #EADFD4; letter-spacing: 0.22em; }
       .label { font: 700 18px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #F7F3EF; letter-spacing: 0.08em; }
-      .human { font: 500 22px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #F1E6DA; }
+      .human { font: 500 21px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #F1E6DA; }
       .psyche { font: 700 28px Georgia, 'Times New Roman', serif; }
       .mapping { font: 500 18px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #CCBFB3; }
       .small { font: 600 15px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #BFAFA2; letter-spacing: 0.08em; text-transform: uppercase; }
+      .caption { font: 500 16px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #B7A896; }
     </style>
   </defs>
 
   <rect width="1600" height="1200" fill="url(#bg)"/>
-  <rect width="1600" height="1200" fill="url(#leftGlow)"/>
+  <rect width="1600" height="1200" fill="url(#paperGlow)"/>
   <rect width="1600" height="1200" fill="url(#rightGlow)"/>
   <rect width="1600" height="1200" fill="url(#mindGlow)"/>
   <rect width="1600" height="1200" fill="url(#heartGlow)"/>
 
   <text x="120" y="112" class="title">From Human to Psyche</text>
-  <text x="120" y="150" class="subtitle">A direct mapping from human faculties to the framework’s six living layers.</text>
+  <text x="120" y="150" class="subtitle">A Vitruvian-inspired mapping from human faculties to the framework’s six living layers.</text>
 
-  <text x="180" y="242" class="sidehead">HUMAN</text>
-  <text x="1034" y="242" class="sidehead">PSYCHE</text>
-
+  <text x="170" y="232" class="sidehead">HUMAN</text>
+  <text x="1032" y="232" class="sidehead">PSYCHE</text>
   <g opacity="0.16">
-    <path d="M180 262H640" stroke="#E8D8C7" stroke-width="2"/>
-    <path d="M1028 262H1428" stroke="#E8D8C7" stroke-width="2"/>
+    <path d="M170 252H770" stroke="#E8D8C7" stroke-width="2"/>
+    <path d="M1028 252H1430" stroke="#E8D8C7" stroke-width="2"/>
   </g>
 
+  <!-- Vitruvian frame -->
   <g filter="url(#softShadow)">
-    <circle cx="470" cy="274" r="74" fill="rgba(236,225,214,0.08)" stroke="rgba(236,225,214,0.36)"/>
-    <path d="M469 348C586 348 654 424 654 534V876C654 906 630 930 600 930H340C310 930 286 906 286 876V534C286 424 354 348 469 348Z" fill="rgba(232,216,199,0.06)" stroke="rgba(232,216,199,0.28)"/>
-    <path d="M286 558L188 654" stroke="rgba(232,216,199,0.24)" stroke-width="38" stroke-linecap="round"/>
-    <path d="M654 558L752 654" stroke="rgba(232,216,199,0.24)" stroke-width="38" stroke-linecap="round"/>
-    <path d="M382 930L316 1074" stroke="rgba(232,216,199,0.24)" stroke-width="36" stroke-linecap="round"/>
-    <path d="M558 930L624 1074" stroke="rgba(232,216,199,0.24)" stroke-width="36" stroke-linecap="round"/>
-
-    <circle cx="470" cy="274" r="18" fill="#FFFFFF" opacity="0.92"/>
-    <circle cx="470" cy="610" r="16" fill="#FB7185" opacity="0.92"/>
-    <circle cx="470" cy="464" r="14" fill="#C4B5FD" opacity="0.92"/>
-    <circle cx="470" cy="710" r="14" fill="#60A5FA" opacity="0.92"/>
-    <circle cx="470" cy="832" r="14" fill="#FDBA74" opacity="0.92"/>
-    <circle cx="470" cy="980" r="14" fill="#F87171" opacity="0.92"/>
+    <rect x="170" y="290" width="600" height="600" rx="8" fill="rgba(232,216,199,0.018)" stroke="rgba(210,192,172,0.26)"/>
+    <circle cx="470" cy="590" r="300" fill="rgba(232,216,199,0.02)" stroke="rgba(210,192,172,0.24)"/>
+    <circle cx="470" cy="590" r="4" fill="#D6C1A7" opacity="0.8"/>
   </g>
 
-  <g filter="url(#nodeGlow)">
-    <rect x="1036" y="290" width="330" height="92" rx="28" fill="rgba(251,191,36,0.08)" stroke="rgba(251,191,36,0.46)"/>
-    <text x="1074" y="326" class="small" fill="#FDE68A">Identity</text>
-    <text x="1074" y="360" class="psyche" fill="#FBBF24">ANIMA</text>
-    <text x="1074" y="388" class="mapping">Who the agent is and what it reaches toward</text>
+  <!-- Human figure -->
+  <g filter="url(#softShadow)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- head / face -->
+    <ellipse cx="470" cy="344" rx="54" ry="66" fill="rgba(235,222,207,0.045)" stroke="rgba(235,222,207,0.46)" stroke-width="2.6"/>
+    <path d="M448 332C457 326 464 324 470 324C476 324 483 326 492 332" stroke="rgba(235,222,207,0.28)" stroke-width="1.8"/>
+    <path d="M470 338V372" stroke="rgba(235,222,207,0.24)" stroke-width="1.7"/>
+    <path d="M452 388C462 394 478 394 488 388" stroke="rgba(235,222,207,0.22)" stroke-width="1.7"/>
+    <path d="M440 352C447 347 453 347 458 352" stroke="rgba(235,222,207,0.18)" stroke-width="1.5"/>
+    <path d="M482 352C487 347 493 347 500 352" stroke="rgba(235,222,207,0.18)" stroke-width="1.5"/>
 
-    <rect x="1036" y="414" width="330" height="92" rx="28" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.36)"/>
-    <text x="1074" y="450" class="small" fill="#E5E7EB">Judgment</text>
-    <text x="1074" y="484" class="psyche" fill="#F8FAFC">SENSO COMUNE</text>
-    <text x="1074" y="512" class="mapping">The reasoning seat where everything converges</text>
+    <!-- neck and torso outline -->
+    <path d="M452 404C452 424 450 438 444 456" stroke="rgba(235,222,207,0.34)" stroke-width="2.4"/>
+    <path d="M488 404C488 424 490 438 496 456" stroke="rgba(235,222,207,0.34)" stroke-width="2.4"/>
+    <path d="M444 456C430 488 422 530 420 584C418 660 426 736 444 820" stroke="rgba(235,222,207,0.42)" stroke-width="2.8"/>
+    <path d="M496 456C510 488 518 530 520 584C522 660 514 736 496 820" stroke="rgba(235,222,207,0.42)" stroke-width="2.8"/>
+    <path d="M444 820C450 850 458 874 470 892C482 874 490 850 496 820" stroke="rgba(235,222,207,0.38)" stroke-width="2.8"/>
 
-    <rect x="1036" y="538" width="330" height="92" rx="28" fill="rgba(196,181,253,0.08)" stroke="rgba(196,181,253,0.44)"/>
-    <text x="1074" y="574" class="small" fill="#DDD6FE">Perception</text>
-    <text x="1074" y="608" class="psyche" fill="#C4B5FD">IMPRENSIVA</text>
-    <text x="1074" y="636" class="mapping">The active impression before judgment begins</text>
+    <!-- clavicle / sternum / abs -->
+    <path d="M430 456C448 448 492 448 510 456" stroke="rgba(235,222,207,0.24)" stroke-width="1.8"/>
+    <path d="M470 428V810" stroke="rgba(235,222,207,0.20)" stroke-width="1.7"/>
+    <path d="M442 520C454 514 486 514 498 520" stroke="rgba(235,222,207,0.18)" stroke-width="1.5"/>
+    <path d="M440 572C454 566 486 566 500 572" stroke="rgba(235,222,207,0.16)" stroke-width="1.5"/>
+    <path d="M440 626C454 620 486 620 500 626" stroke="rgba(235,222,207,0.16)" stroke-width="1.5"/>
+    <path d="M444 680C454 674 486 674 496 680" stroke="rgba(235,222,207,0.15)" stroke-width="1.5"/>
+    <path d="M444 736C454 730 486 730 496 736" stroke="rgba(235,222,207,0.14)" stroke-width="1.5"/>
 
-    <rect x="1036" y="662" width="330" height="92" rx="28" fill="rgba(96,165,250,0.08)" stroke="rgba(96,165,250,0.44)"/>
-    <text x="1074" y="698" class="small" fill="#BFDBFE">Experience</text>
-    <text x="1074" y="732" class="psyche" fill="#60A5FA">MEMORIA</text>
-    <text x="1074" y="760" class="mapping">Stored experience, recall, and accumulated depth</text>
+    <!-- pelvis -->
+    <path d="M434 796C446 812 458 820 470 822C482 820 494 812 506 796" stroke="rgba(235,222,207,0.22)" stroke-width="1.9"/>
 
-    <rect x="1036" y="786" width="330" height="92" rx="28" fill="rgba(253,186,116,0.08)" stroke="rgba(253,186,116,0.44)"/>
-    <text x="1074" y="822" class="small" fill="#FED7AA">Instinct</text>
-    <text x="1074" y="856" class="psyche" fill="#FDBA74">NERVI</text>
-    <text x="1074" y="884" class="mapping">Learned patterns that carry judgment into action</text>
+    <!-- horizontal arms -->
+    <path d="M432 472C362 474 280 474 196 474" stroke="rgba(235,222,207,0.40)" stroke-width="2.8"/>
+    <path d="M508 472C578 474 660 474 744 474" stroke="rgba(235,222,207,0.40)" stroke-width="2.8"/>
+    <path d="M196 474C186 474 178 468 172 458" stroke="rgba(235,222,207,0.28)" stroke-width="2.4"/>
+    <path d="M744 474C754 474 762 468 768 458" stroke="rgba(235,222,207,0.28)" stroke-width="2.4"/>
 
-    <rect x="1036" y="910" width="330" height="92" rx="28" fill="rgba(248,113,113,0.08)" stroke="rgba(248,113,113,0.44)"/>
-    <text x="1074" y="946" class="small" fill="#FECACA">Rhythm</text>
-    <text x="1074" y="980" class="psyche" fill="#F87171">COR</text>
-    <text x="1074" y="1008" class="mapping">Heartbeat, cadence, and consolidation over time</text>
+    <!-- raised arms -->
+    <path d="M436 450C382 406 322 360 250 322" stroke="rgba(235,222,207,0.34)" stroke-width="2.8"/>
+    <path d="M504 450C558 406 618 360 690 322" stroke="rgba(235,222,207,0.34)" stroke-width="2.8"/>
+    <path d="M250 322C238 316 228 306 220 292" stroke="rgba(235,222,207,0.25)" stroke-width="2.2"/>
+    <path d="M690 322C702 316 712 306 720 292" stroke="rgba(235,222,207,0.25)" stroke-width="2.2"/>
+
+    <!-- straight legs -->
+    <path d="M452 822C444 894 436 962 430 1048" stroke="rgba(235,222,207,0.40)" stroke-width="2.8"/>
+    <path d="M488 822C496 894 504 962 510 1048" stroke="rgba(235,222,207,0.40)" stroke-width="2.8"/>
+
+    <!-- spread legs -->
+    <path d="M452 822C420 876 382 930 326 1004" stroke="rgba(235,222,207,0.32)" stroke-width="2.8"/>
+    <path d="M488 822C520 876 558 930 614 1004" stroke="rgba(235,222,207,0.32)" stroke-width="2.8"/>
+
+    <!-- feet -->
+    <path d="M412 1050C426 1042 442 1040 458 1044" stroke="rgba(235,222,207,0.26)" stroke-width="2.0"/>
+    <path d="M482 1044C498 1040 514 1042 528 1050" stroke="rgba(235,222,207,0.26)" stroke-width="2.0"/>
+    <path d="M300 1006C314 998 330 994 346 998" stroke="rgba(235,222,207,0.22)" stroke-width="2.0"/>
+    <path d="M594 998C610 994 626 998 640 1006" stroke="rgba(235,222,207,0.22)" stroke-width="2.0"/>
+
+    <!-- emphasis points -->
+    <circle cx="470" cy="334" r="18" fill="#FFFFFF" opacity="0.90"/>
+    <circle cx="470" cy="474" r="12" fill="#C4B5FD" opacity="0.92"/>
+    <circle cx="470" cy="590" r="12" fill="#60A5FA" opacity="0.92"/>
+    <circle cx="470" cy="615" r="14" fill="#FB7185" opacity="0.92"/>
+    <circle cx="470" cy="820" r="12" fill="#FDBA74" opacity="0.92"/>
+    <circle cx="470" cy="1048" r="12" fill="#F87171" opacity="0.92"/>
   </g>
 
+  <!-- Left-side human labels with pointers -->
   <g>
-    <text x="180" y="324" class="human">Identity / Who you are</text>
-    <text x="180" y="448" class="human">Reasoning / Judgment</text>
-    <text x="180" y="572" class="human">Perception / Senses</text>
-    <text x="180" y="696" class="human">Memory / Experience</text>
-    <text x="180" y="820" class="human">Muscle memory / Instincts</text>
-    <text x="180" y="944" class="human">Heartbeat / Rhythm</text>
+    <text x="120" y="326" class="human">Identity / Who you are</text>
+    <path d="M330 318C374 318 398 322 430 330" stroke="#CDBCAA" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowSoft)"/>
+
+    <text x="120" y="470" class="human">Perception / Senses</text>
+    <path d="M340 462C388 462 406 464 438 470" stroke="#CDBCAA" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowSoft)"/>
+
+    <text x="120" y="596" class="human">Memory / Experience</text>
+    <path d="M348 588C392 588 408 590 438 590" stroke="#CDBCAA" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowSoft)"/>
+
+    <text x="120" y="644" class="human">Heartbeat / Rhythm</text>
+    <path d="M332 636C382 636 404 630 438 620" stroke="#CDBCAA" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowSoft)"/>
+
+    <text x="120" y="816" class="human">Reasoning / Judgment</text>
+    <path d="M352 808C404 808 420 804 452 800" stroke="#CDBCAA" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowSoft)"/>
+
+    <text x="120" y="1060" class="human">Muscle memory / Instincts</text>
+    <path d="M392 1052C420 1052 436 1050 452 1048" stroke="#CDBCAA" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowSoft)"/>
   </g>
 
-  <g opacity="0.82">
-    <path d="M626 318C790 318 874 318 1016 336" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
-    <path d="M632 442C794 442 874 444 1016 460" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
-    <path d="M620 566C786 566 870 566 1016 584" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
-    <path d="M620 690C786 690 870 690 1016 708" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
-    <path d="M620 814C786 814 870 814 1016 832" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
-    <path d="M620 938C786 938 870 938 1016 956" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <text x="208" y="1110" class="caption">Vitruvian-inspired proportion study: circle centered at the navel, square framing the standing form, dual arm and leg positions.</text>
+
+  <!-- Psyche layer cards -->
+  <g filter="url(#nodeGlow)">
+    <rect x="1036" y="282" width="340" height="94" rx="28" fill="rgba(251,191,36,0.08)" stroke="rgba(251,191,36,0.46)"/>
+    <text x="1074" y="318" class="small" fill="#FDE68A">Identity</text>
+    <text x="1074" y="352" class="psyche" fill="#FBBF24">ANIMA</text>
+    <text x="1074" y="380" class="mapping">Who the agent is and what it reaches toward</text>
+
+    <rect x="1036" y="406" width="340" height="94" rx="28" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.36)"/>
+    <text x="1074" y="442" class="small" fill="#E5E7EB">Judgment</text>
+    <text x="1074" y="476" class="psyche" fill="#F8FAFC">SENSO COMUNE</text>
+    <text x="1074" y="504" class="mapping">The seat where impressions become decisions</text>
+
+    <rect x="1036" y="530" width="340" height="94" rx="28" fill="rgba(196,181,253,0.08)" stroke="rgba(196,181,253,0.44)"/>
+    <text x="1074" y="566" class="small" fill="#DDD6FE">Perception</text>
+    <text x="1074" y="600" class="psyche" fill="#C4B5FD">IMPRENSIVA</text>
+    <text x="1074" y="628" class="mapping">The active impression before judgment begins</text>
+
+    <rect x="1036" y="654" width="340" height="94" rx="28" fill="rgba(96,165,250,0.08)" stroke="rgba(96,165,250,0.44)"/>
+    <text x="1074" y="690" class="small" fill="#BFDBFE">Experience</text>
+    <text x="1074" y="724" class="psyche" fill="#60A5FA">MEMORIA</text>
+    <text x="1074" y="752" class="mapping">Stored experience, recall, and accumulated depth</text>
+
+    <rect x="1036" y="778" width="340" height="94" rx="28" fill="rgba(253,186,116,0.08)" stroke="rgba(253,186,116,0.44)"/>
+    <text x="1074" y="814" class="small" fill="#FED7AA">Instinct</text>
+    <text x="1074" y="848" class="psyche" fill="#FDBA74">NERVI</text>
+    <text x="1074" y="876" class="mapping">Learned patterns that carry judgment into action</text>
+
+    <rect x="1036" y="902" width="340" height="94" rx="28" fill="rgba(248,113,113,0.08)" stroke="rgba(248,113,113,0.44)"/>
+    <text x="1074" y="938" class="small" fill="#FECACA">Rhythm</text>
+    <text x="1074" y="972" class="psyche" fill="#F87171">COR</text>
+    <text x="1074" y="1000" class="mapping">Heartbeat, cadence, and consolidation over time</text>
   </g>
 
-  <g opacity="0.16">
-    <path d="M748 286C848 246 938 242 1036 276" stroke="#E8D8C7" stroke-width="1.5" stroke-dasharray="4 10"/>
-    <path d="M748 976C846 1018 946 1018 1042 984" stroke="#E8D8C7" stroke-width="1.5" stroke-dasharray="4 10"/>
+  <!-- human -> psyche mapping lines -->
+  <g opacity="0.84">
+    <path d="M540 330C742 330 834 330 1016 328" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <path d="M482 804C734 804 852 454 1016 452" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <path d="M482 474C734 474 852 576 1016 576" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <path d="M482 590C734 590 852 700 1016 700" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <path d="M482 1048C734 1048 852 824 1016 824" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <path d="M484 615C734 615 852 948 1016 948" stroke="#F3E7D9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
   </g>
 
-  <text x="1040" y="1070" class="mapping">Human faculties on the left, Psyche’s AI-native mapping on the right.</text>
+  <text x="1038" y="1070" class="mapping">Human faculties on the left, Psyche’s AI-native mapping on the right.</text>
 </svg>

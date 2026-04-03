@@ -218,3 +218,24 @@ SENSO COMUNE judges:
 ---
 
 *Sources: Leonardo's Notebooks (Richter/Project Gutenberg/Wikisource). Modern AI primitive mappings derived from current agent framework conventions.*
+
+---
+
+## Implementation Guides
+
+Each layer has a dedicated implementation guide: technology-agnostic contracts, data schemas, implementation patterns, tradeoffs, and a starting point for new systems.
+
+| Layer | Guide |
+|-------|-------|
+| Anima | [layers/anima.md](layers/anima.md) |
+| Senso Comune | [layers/senso-comune.md](layers/senso-comune.md) |
+| Imprensiva | [layers/imprensiva.md](layers/imprensiva.md) |
+| Memoria | [layers/memoria.md](layers/memoria.md) |
+| Nervi | [layers/nervi.md](layers/nervi.md) |
+| Cor | [layers/cor.md](layers/cor.md) |
+
+**Design principle that runs through all six:**
+
+> Psyche is not a stack of products. It is a stack of responsibilities.
+
+Each layer owns exactly one kind of state transition. Each layer exposes a minimal contract to its neighbors. No layer silently overwrites another layer's responsibilities. Technologies change; these boundaries do not.
