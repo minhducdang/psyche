@@ -1,6 +1,6 @@
 # Psyche
 
-**AI with a full inner life.**
+**The first open framework where AI agents learn from experience by changing how they judge — not just what they remember.**
 
 ---
 
@@ -13,6 +13,8 @@ You explain again. You keep explaining. It completes tasks but never gets better
 This is the default state of AI agent systems today.
 
 **Psyche fixes this.**
+
+Most agent frameworks help AI remember. Psyche helps AI learn the way humans do: by testing what it knows against reality, correcting what's wrong, and changing how it decides next time.
 
 ---
 
