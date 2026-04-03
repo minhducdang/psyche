@@ -1,5 +1,7 @@
 # Emotional Modulation
 
+When something goes wrong and you feel it — not just note it — you handle the next similar situation differently. That is emotion doing something real.
+
 In Psyche, emotion is not cosmetic output. It is one of the ways experience changes future judgment, so that a past success, failure, or threat can alter how the next situation is weighed before the agent commits.
 
 ---

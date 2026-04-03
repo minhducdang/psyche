@@ -6,13 +6,19 @@
 
 ## The Problem
 
-You explain your situation to an AI. It gives you a useful answer. You come back tomorrow — it has no idea who you are.
+*Why does my AI make the same mistake twice?*
 
-You explain again. You keep explaining. It completes tasks but never gets better at them. It has no real values, just instructions. Its emotions are decoration. Run two sessions at the same time and they'll contradict each other.
+*Why do I have to re-explain myself every time I open a new conversation?*
 
-This is the default state of AI agent systems today.
+*Why does my AI feel sharp in one session and confused in the next?*
 
-**Psyche fixes this.**
+*Why doesn't it get better at its job — the way my team does?*
+
+These aren't configuration problems. They're not bugs you can fix with a better prompt.
+
+They happen because current AI agents have no mechanism for experience to become judgment. They can store what happened. They cannot change how they decide next time.
+
+**Psyche is built to change that.**
 
 Most agent frameworks help AI remember. Psyche helps AI learn the way humans do: by testing what it knows against reality, correcting what's wrong, and changing how it decides next time.
 

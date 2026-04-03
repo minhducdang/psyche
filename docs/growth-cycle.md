@@ -51,7 +51,7 @@ Psyche draws a hard line between storing something and being changed by it. A sy
 
 ## Stage 1 — Impression
 
-The agent encounters something: a message, a tool result, an outcome, a new situation.
+Something happens. The agent receives it — not raw, but assembled: the current input plus matching memories, sibling context, and emotional weight from past experience.
 
 **What happens:**
 - Imprensiva assembles the full context before Senso Comune judges
@@ -68,7 +68,7 @@ The agent encounters something: a message, a tool result, an outcome, a new situ
 
 ## Stage 2 — Dream / Consolidation
 
-The Dream pass is not a metaphor for rest. It is a scheduled, isolated consolidation job that runs when the agent is idle or on a daily cadence — never during live judgment.
+While the agent is idle, it processes what just happened — the way humans consolidate experience during sleep. It is a scheduled, isolated consolidation job that runs when the agent is idle or on a daily cadence — never during live judgment.
 
 **Why isolated?** To prevent contamination of live context. A consolidation pass that runs inline in the middle of active work can corrupt the context window. Dream runs separately.
 
@@ -117,7 +117,7 @@ Candidates without a `verification_req` are invalid. An interpretation that cann
 
 ## Stage 3 — Verification / Correction
 
-This is the stage Leonardo ran obsessively. He called it "learning by heart":
+This is the stage Leonardo ran obsessively. He called it learning by heart. Without it, experience hardens into wrong judgment instead of right judgment.
 
 > *Draw from memory. Compare against the model. Find where they diverge. Correct. Repeat until judgment is amended.*
 
