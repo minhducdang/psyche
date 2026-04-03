@@ -1,6 +1,6 @@
 # The Six Layers
 
-Bane starts from a simple claim: if an agent is going to develop judgment, memory, instinct, and identity cannot all live in one undifferentiated blob. These six layers name the distinct functions an agent needs if it is going to change coherently instead of just accumulate more context.
+Psyche starts from a simple claim: if an agent is going to develop judgment, memory, instinct, and identity cannot all live in one undifferentiated blob. These six layers name the distinct functions an agent needs if it is going to change coherently instead of just accumulate more context.
 
 ---
 
@@ -82,7 +82,7 @@ ImpressionPacket {
 
 **Key property:** Imprensiva is ephemeral. It assembles on every turn and discards afterward. What persists is Memoria — not the assembled context.
 
-**AI implementation note:** The retrieval and context-assembly step before the LLM call. In standard RAG pipelines this is the retrieval query + document assembly stage. Bane formalizes it as a first-class layer because *what gets assembled* determines what judgment is possible. Garbage in, garbage out — but more specifically: what is missing from the assembly becomes invisible to judgment.
+**AI implementation note:** The retrieval and context-assembly step before the LLM call. In standard RAG pipelines this is the retrieval query + document assembly stage. Psyche formalizes it as a first-class layer because *what gets assembled* determines what judgment is possible. Garbage in, garbage out — but more specifically: what is missing from the assembly becomes invisible to judgment.
 
 **Relevance filtering for sibling state:** Imprensiva does not fetch every sibling thread's cognitive state on every turn. It filters by domain proximity, hypothesis-tag overlap, and shared memory namespace. Only adjacent work surfaces. This is the thalamic gating function — selective broadcast, not full broadcast.
 
@@ -140,7 +140,7 @@ Every significant encounter produces a JudgmentRecord — not a transcript, but 
 
 **Leonardo:** The nerve pathways. Not passive wiring — trained pathways that carry intent to action without requiring conscious routing every time. A practiced musician does not think about fingering; the nerve pathway fires.
 
-**In AI terms:** Tool routing, skill invocation, and learned response patterns. In most agent frameworks this is a flat tool list or a router. In Bane, Nervi are procedural memory — patterns that have been practiced enough to fire instinctively when a trigger is recognized.
+**In AI terms:** Tool routing, skill invocation, and learned response patterns. In most agent frameworks this is a flat tool list or a router. In Psyche, Nervi are procedural memory — patterns that have been practiced enough to fire instinctively when a trigger is recognized.
 
 **Trigger → pattern:**
 ```
@@ -161,7 +161,7 @@ Memory inconsistency        →  memory-reconciliation
 
 **Key property:** Nervi do not self-improve. Learning happens in Memoria. Nervi reflect what Memoria has consolidated. The maturation path is: experience → Memoria → Dream consolidation → Wisdom promotion → Nervi trigger broadening.
 
-**AI implementation note:** The tool-use and skill-routing layer. In current AI agent frameworks, this is typically a function-calling router or a ReAct-style loop. In Bane, it is extended: skills carry trigger metadata, and adopted patterns are retrieved from Memoria's Wisdom tier at session start to inform trigger recognition before any explicit routing decision.
+**AI implementation note:** The tool-use and skill-routing layer. In current AI agent frameworks, this is typically a function-calling router or a ReAct-style loop. In Psyche, it is extended: skills carry trigger metadata, and adopted patterns are retrieved from Memoria's Wisdom tier at session start to inform trigger recognition before any explicit routing decision.
 
 ---
 

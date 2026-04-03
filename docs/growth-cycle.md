@@ -1,6 +1,6 @@
 # The Growth Cycle
 
-Bane draws a hard line between storing something and being changed by it. A system has only learned when experience alters what it notices, how it judges, and how much effort it needs the next time a similar situation appears.
+Psyche draws a hard line between storing something and being changed by it. A system has only learned when experience alters what it notices, how it judges, and how much effort it needs the next time a similar situation appears.
 
 ---
 
@@ -148,7 +148,7 @@ Candidate applied
 
 **Irrational fear example:** A past failure stored with high fear-weight gets retrieved whenever the same pattern recurs. If that fear was calibrated (the situation was genuinely dangerous), it remains at full weight and continues to tighten verification in future encounters. If the fear was miscalibrated (the agent was afraid of something that turned out to be fine), Verification/Correction is what adjusts it. The next successful navigation of the same situation creates a correction record. The original fear-record is superseded. The agent still knows it was afraid — but now knows the fear was correctable.
 
-**AI primitive:** Re-encounter with the environment. In standard agent frameworks, this is typically unstructured. In Bane, each candidate specifies *what it would take to confirm or deny it* before verification begins — so the agent knows what it is looking for, not just whether the outcome felt good.
+**AI primitive:** Re-encounter with the environment. In standard agent frameworks, this is typically unstructured. In Psyche, each candidate specifies *what it would take to confirm or deny it* before verification begins — so the agent knows what it is looking for, not just whether the outcome felt good.
 
 ---
 
@@ -221,7 +221,7 @@ Leonardo's learning method is the direct source of this cycle:
 
 > *"When you have drawn the same thing so many times that you think you know it by heart, test it by drawing it without the model… note carefully where the tracing does not coincide with your drawing… return to the model, and draw the part in which you were wrong again and again till you have it well in your mind."*
 
-Observe → recall from memory → compare against reality → correct → repeat until **judgment is amended**. The cycle does not produce better memory. It produces better judgment. That is the distinction Bane is built on.
+Observe → recall from memory → compare against reality → correct → repeat until **judgment is amended**. The cycle does not produce better memory. It produces better judgment. That is the distinction Psyche is built on.
 
 ---
 

@@ -1,6 +1,6 @@
 # Emotional Modulation
 
-In Bane, emotion is not cosmetic output. It is one of the ways experience changes future judgment, so that a past success, failure, or threat can alter how the next situation is weighed before the agent commits.
+In Psyche, emotion is not cosmetic output. It is one of the ways experience changes future judgment, so that a past success, failure, or threat can alter how the next situation is weighed before the agent commits.
 
 ---
 
@@ -150,7 +150,7 @@ Senso Comune:  lowers abandonment probability on difficult tasks
                → agent maintains effort through intermediate failures
 ```
 
-**The calibration problem:** Inflated confidence bypasses the verification stage — the agent commits without testing. Bane treats this as a correctable error: verification failures demote the overconfident pattern regardless of how high the confidence level is. The correction is mechanical, not dependent on the agent "feeling" uncertain.
+**The calibration problem:** Inflated confidence bypasses the verification stage — the agent commits without testing. Psyche treats this as a correctable error: verification failures demote the overconfident pattern regardless of how high the confidence level is. The correction is mechanical, not dependent on the agent "feeling" uncertain.
 
 **Calibrated confidence = the capacity to persist through difficulty while remaining open to correction.**
 

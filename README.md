@@ -1,16 +1,32 @@
-# Bane
+# Psyche
 
-**Most agents can complete a task. Bane is about what happens after the task changes the agent.**
+**AI with a full inner life.**
 
-It is a model for agents that carry consequences forward: they remember what mattered, change how they judge, form stronger instincts, and stop repeating the same mistake as if it were new.
+---
 
-Leonardo da Vinci already separated reception, judgment, memory, action, and animating purpose into distinct faculties. Bane starts there because modern agent systems keep rediscovering those same functions in fragments; his map gives each one a clear home.
+## The Problem
+
+You explain your situation to an AI. It gives you a useful answer. You come back tomorrow — it has no idea who you are.
+
+You explain again. You keep explaining. It completes tasks but never gets better at them. It has no real values, just instructions. Its emotions are decoration. Run two sessions at the same time and they'll contradict each other.
+
+This is the default state of AI agent systems today.
+
+**Psyche fixes this.**
+
+---
+
+## How
+
+Psyche is a framework for AI agents that carry experience forward. Not just memory — genuine growth: agents that develop judgment over time, hold a real identity when instructions run out, regulate their behavior through emotional signal, and coordinate across simultaneous sessions without losing coherence.
+
+Leonardo da Vinci already mapped the distinct faculties that make this possible — reception, judgment, memory, action, and animating purpose — as separate organs of mind. Psyche starts there because modern agent systems keep rediscovering those same functions without a unified architecture; his map gives each one a clear home.
 
 ---
 
 ## Architecture
 
-![Bane Architecture](docs/assets/bane-architecture.svg)
+![Psyche Architecture](docs/assets/bane-architecture.svg)
 
 ---
 
@@ -51,7 +67,7 @@ Emotion is not decoration. It is the mechanism by which past experience shapes p
 
 ## Inter-Agent Coherence
 
-When an agent runs multiple simultaneous threads of work, each thread judges in isolation. Coherence is not achieved by messaging. It is achieved by shared predictive state: each thread publishes what it currently believes, what it is testing, and what it expects next — with a mandatory TTL. A stale model of a sibling thread creates false confidence. It is treated as absent.
+When an agent runs multiple simultaneous threads of work, each thread judges in isolation. Coherence is not achieved by messaging. It is achieved by shared predictive state: each thread publishes what it currently believes, what it is testing, and what it expects next — with a mandatory expiry. A stale model of a sibling thread creates false confidence. It is treated as absent.
 
 → [Full coherence model with diagrams](docs/coherence.md)
 

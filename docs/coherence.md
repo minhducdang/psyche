@@ -1,6 +1,6 @@
 # Inter-Agent Coherence
 
-One agent can appear consistent from the outside while splitting into disconnected selves across active threads. Bane treats that as a real architectural problem: if multiple instances share identity and memory but cannot maintain a current model of one another, the system is coordinated only in appearance, not in judgment.
+One agent can appear consistent from the outside while splitting into disconnected selves across active threads. Psyche treats that as a real architectural problem: if multiple instances share identity and memory but cannot maintain a current model of one another, the system is coordinated only in appearance, not in judgment.
 
 ---
 
@@ -22,7 +22,7 @@ A message-passing system handles coordination after conflict materializes. A sha
 **A message says:** *"here is what happened."*
 **A predictive state says:** *"here is what I currently believe, what I am testing, and what I expect to be true next."*
 
-These are architecturally different. Bane requires the latter.
+These are architecturally different. Psyche requires the latter.
 
 ---
 
