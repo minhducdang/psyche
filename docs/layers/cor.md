@@ -16,6 +16,47 @@ Regardless of technology:
 
 ---
 
+## Return Types
+
+**JobList** — returned by `run_cadence_cycle()`
+```
+JobList {
+  due: [
+    {
+      job_id:    string
+      job_class: "freshness" | "working_memory" | "dream" | "promotion" | "stall" | "correction"
+      scheduled_at: ISO8601
+      overdue:   boolean
+    }
+  ]
+  count: int
+}
+```
+
+**JobOutcome** — returned by `execute_job()`
+```
+JobOutcome {
+  job_id:       string
+  status:       "ok" | "stalled" | "failed" | "skipped"  // "stalled" = job claimed but timed out without completing
+  started_at:   ISO8601
+  completed_at: ISO8601 | null    // null if status = "stalled" or "failed" before completion
+  notes:        string | null      // summary of what the job did
+  error:        string | null      // set if status = "failed"
+}
+```
+
+**FreshnessUpdate** — returned by `refresh_freshness()`
+```
+FreshnessUpdate {
+  scope:          string           // what was refreshed (session, domain, all)
+  records_updated: int             // how many volatile records were refreshed
+  records_expired: int             // how many were marked stale/absent
+  updated_at:     ISO8601
+}
+```
+
+`StallReport` is defined in the Stall Detection section below.
+
 ## The Essential Contract
 
 ```
