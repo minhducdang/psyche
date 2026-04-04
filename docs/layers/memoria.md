@@ -99,6 +99,28 @@ Where each later record either corrects, refines, or narrows the validity condit
 
 ---
 
+
+## Temporal Weighting
+
+Memory records do not decay automatically by age. Recency affects retrieval weight but not stored impression force. An old fear record at Life XP tier retains its impression force unless explicitly superseded by a correction chain entry. This is intentional: the framework treats emotional weight as durable until corrected by experience, not weakened by time. If temporal decay is desired in your implementation, apply it at retrieval time via a recency multiplier on `impression_force` — not by modifying stored records.
+
+**Recency multiplier pattern (if needed):**
+```
+effective_weight = stored_impression_force × recency_weight(age, tier)
+```
+Where `recency_weight` decays with age at a rate appropriate for the tier — faster for Working, slower for Life XP, very slow for Wisdom. The stored record is never modified by this multiplier; it is applied only during retrieval scoring.
+
+**Suggested starting function:**
+```
+recency_weight(age_days, tier) = e^(-λ × age_days)
+
+Suggested λ by tier:
+  working:  λ = 0.1   (half-weight after ~7 days)
+  life_xp:  λ = 0.01  (half-weight after ~70 days)
+  wisdom:   λ = 0.001 (half-weight after ~700 days)
+```
+These are starting points, not prescriptions. Adjust λ based on the timescales that matter for your domain. If your agent operates in fast-moving contexts, increase λ for all tiers. If continuity across months is important, decrease it.
+
 ## Tier Promotion
 
 Promotion is a governed transition, not an automatic age-based movement.

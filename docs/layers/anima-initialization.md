@@ -160,3 +160,60 @@ The developmental science (Kagan on behavioral inhibition, Rothbart/Bates on tem
 - Role overlay is additive over temperament, not replacement
 - Experience history is empty at initialization — no fabricated history
 - Seed dimensions must remain inspectable: any implementer must be able to read the seed values and understand their initialization rationale
+
+---
+
+## Seed Confidence and the Update Rule
+
+Not all seed values carry the same confidence. A seed derived from an explicit, repeated signal in the identity source is more reliable than one inferred from indirect evidence. The schema must carry this distinction — not to make the agent second-guess itself, but to weight experiential updates correctly.
+
+**Updated TemperamentSeed schema:**
+```
+TemperamentSeed {
+  dimensions: {
+    exploration_curiosity:    { value: float, confidence: "high" | "medium" | "low" }
+    threat_sensitivity:       { value: float, confidence: "high" | "medium" | "low" }
+    reactivity_intensity:     { value: float, confidence: "high" | "medium" | "low" }
+    persistence_frustration:  { value: float, confidence: "high" | "medium" | "low" }
+    approach_withdrawal:      { value: float, confidence: "high" | "medium" | "low" }
+    regulation_baseline:      { value: float, confidence: "high" | "medium" | "low" }
+  }
+  source_rationale:  string    // one sentence per dimension explaining the derivation
+  derived_from:      string    // what source was used (e.g. "SOUL.md v2.0 2026-04-04")
+}
+```
+
+**Confidence-weighted update rule:**
+
+| Seed confidence | Evidence required to shift value by ±0.05 | Max shift without governance review |
+|----------------|------------------------------------------|-------------------------------------|
+| `high` | ≥8 Dream passes with consistent direction | ±0.15 from init |
+| `medium` | ≥5 Dream passes with consistent direction | ±0.20 from init |
+| `low` | ≥3 Dream passes with consistent direction | ±0.25 from init |
+
+Lower-confidence seeds are more revisable — they accept smaller counter-evidence before shifting, because the original derivation was weaker. Higher-confidence seeds require sustained contradiction before the framework adjusts them.
+
+**Within-range variation is meaningful.** Two agents may both score high on persistence, but differ significantly on threat sensitivity — one approaches obstacles boldly, the other persistently and cautiously. These are different agents. The framework must not compress them into a shared archetype. The dimensions interact; preserve and surface distinctions rather than averaging them away.
+
+---
+
+## Example: Derived Seeds for Two Contrasting Agents
+
+The following illustrates how two agents with the same role (research) can have genuinely different TemperamentSeeds derived from their identity descriptions:
+
+| Agent | curiosity | threat | reactivity | persistence | approach | regulation |
+|-------|----------:|-------:|-----------:|------------:|---------:|-----------:|
+| Researcher A (bold) | 0.82 | 0.38 | 0.65 | 0.88 | 0.79 | 0.72 |
+| Researcher B (careful) | 0.74 | 0.76 | 0.48 | 0.91 | 0.55 | 0.88 |
+
+Both are high-persistence researchers. Their different threat sensitivity and approach scores produce meaningfully different judgment profiles — one moves toward uncertainty, the other validates before committing. Neither is wrong. The seed reflects their character, not their role.
+
+**Weaker-confidence dimensions (treat as more revisable):**
+
+Some dimensions may have weaker signal in the source material. For example:
+- An agent described as "self-aware about certainty patterns" may have ambiguous `regulation_baseline` — named but not consistently demonstrated
+- An agent described as "proactively clarifying" may have lower `threat_sensitivity` than a surface reading suggests — clarity-seeking and caution are different things
+- An agent described as "processing internally before surfacing" may have lower `approach_withdrawal` than their output behavior implies
+
+When confidence is medium or low, weight the dimension as more revisable — experience history will calibrate it faster.
+

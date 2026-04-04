@@ -62,6 +62,15 @@ impression_force =
 
 Weights are implementation-specific. The decomposition is not. Without knowing which component drove a high impression-force score, you cannot tune the system, debug anomalous behavior, or explain why the agent treated one encounter as significant and another as routine.
 
+
+**Suggested starting weights (equal-weight baseline):**
+```
+w1 = w2 = w3 = w4 = w5 = w6 = 0.167   // all dimensions equal; sum = 1.0
+```
+Equal weights are a reasonable cold start. In practice, `stakes` and `contradiction` tend to deserve higher weight for most applications; `repetition` and `identity_fit` tend to matter more for long-running agents. Calibrate from observed behavior, not upfront assumption.
+
+**Why weights are implementation-specific:** the right calibration depends on your domain. A research agent needs high `novelty` weight; a safety-critical agent needs high `contradiction` and `stakes` weight. Prescribing universal values would make the framework brittle. Start equal, observe, adjust.
+
 **Pattern options:**
 
 | Pattern | Approach | When to use |
