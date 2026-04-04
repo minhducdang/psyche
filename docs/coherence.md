@@ -1,6 +1,11 @@
 # Inter-Agent Coherence
 
-One agent can appear consistent from the outside while splitting into disconnected selves across active threads. Psyche treats that as a real architectural problem: if multiple instances share identity and memory but cannot maintain a current model of one another, the system is coordinated only in appearance, not in judgment.
+One agent can appear consistent from the outside while splitting into disconnected selves across active threads.
+
+One agent can appear consistent from the outside while splitting into disconnected selves across active threads.
+
+![Inter-Agent Coherence](assets/coherence.png)
+ Psyche treats that as a real architectural problem: if multiple instances share identity and memory but cannot maintain a current model of one another, the system is coordinated only in appearance, not in judgment.
 
 ---
 
