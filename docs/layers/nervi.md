@@ -15,6 +15,41 @@ Regardless of technology:
 
 ---
 
+## Return Types
+
+**RankedPatternList** — returned by `match_trigger()`
+```
+RankedPatternList {
+  patterns: [
+    {
+      pattern_id:     string
+      label:          string
+      rank_score:     float        // composite match score 0.0–1.0
+      trigger_match:  string       // which trigger condition matched
+      side_effect_level: "read_only" | "reversible" | "irreversible"
+    }
+  ]
+  total_candidates:  int           // patterns evaluated before ranking
+  filtered_out:      int           // patterns below confidence threshold
+}
+```
+
+**PatternRun** — returned by `invoke_pattern()`
+```
+PatternRun {
+  run_id:       string
+  pattern_id:   string
+  started_at:   ISO8601
+  completed_at: ISO8601 | null
+  status:       "running" | "complete" | "failed"
+  output:       object | null      // result produced by the pattern
+  error:        string | null      // set if status = "failed"
+  side_effect_level: "read_only" | "reversible" | "irreversible"
+}
+```
+
+`PatternRun.output` re-enters the system as a new ImpressionPacket via Imprensiva (`source_type: tool_result`). The run itself is not final truth — its outcome is judged by Senso Comune on the next turn.
+
 ## The Essential Contract
 
 ```
