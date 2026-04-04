@@ -87,4 +87,32 @@ Core architecture specified and implemented. Observable metrics for long-term pe
 
 ---
 
+## Getting Started
+
+**Read in this order:**
+
+1. This README — what problem Psyche solves
+2. [docs/layers.md](docs/layers.md) — the six responsibilities and what each layer must do
+3. [docs/growth-cycle.md](docs/growth-cycle.md) — what "learning" means in this framework
+4. [docs/emotional-modulation.md](docs/emotional-modulation.md) — emotion changes the loop mechanically, not decoratively
+5. [docs/coherence.md](docs/coherence.md) — multi-session behavior is part of the architecture, not an add-on
+6. [docs/layers/senso-comune.md](docs/layers/senso-comune.md) — the first concrete contract; start here before building anything
+7. [docs/layers/memoria.md](docs/layers/memoria.md) — judgment without revisable memory will be implemented wrong
+8. Remaining layer guides: [Anima](docs/layers/anima.md) · [Imprensiva](docs/layers/imprensiva.md) · [Nervi](docs/layers/nervi.md) · [Cor](docs/layers/cor.md)
+
+**Build in this order:**
+
+1. **Senso Comune** — implement the judgment contract (`ImpressionPacket → JudgmentRecord`). Stub `ImpressionPacket` as a raw string for now. Nothing else works without a judgment layer. Establish one rule from day one: SC proposes memory writes via `memory_write_intent`; SC does not write to memory directly. This boundary is hard to retrofit.
+2. **Imprensiva** — define `ImpressionPacket` properly and wire it to SC. Retire the stub. Build the input contract before the consumer needs it.
+3. **Memoria** — implement the three-tier store. Include `supersedes_id` and `superseded_by_id` from day one — correction chains cannot be added to an append-only store without rebuilding it. Memory without correction is a log, not experience.
+4. **Cor** — implement the Dream pass (isolated, not inline) and the working-memory cleanup cadence. Without Cor, experience accumulates but never consolidates.
+5. **Nervi** — implement trigger-to-pattern routing. This is how Cor's consolidation work shows up in the agent's behavior.
+6. **Anima** — implement the identity layer last, once you understand what values actually govern in your specific context.
+
+**The minimum viable Psyche:** a judgment layer that reads prior memory, writes revisable memory, and can mark a correction on the next turn. Without the correction piece, the agent remembers — but it does not yet learn.
+
+**The observable signal you are building toward:** the agent responds differently to the same situation on turn 100 than it did on turn 1, in a way that was not explicitly programmed. If that is not happening, you have built a logging system. Keep building.
+
+---
+
 *Grounded in Leonardo da Vinci's notebooks. Extended by predictive coding, constructive episodic simulation, expertise research, and cognitive science.*
