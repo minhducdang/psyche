@@ -2,6 +2,8 @@
 
 Psyche draws a hard line between storing something and being changed by it. A system has only learned when experience alters what it notices, how it judges, and how much effort it needs the next time a similar situation appears.
 
+![The Growth Cycle](assets/growth-cycle.png)
+
 ---
 
 ## The Five Stages
