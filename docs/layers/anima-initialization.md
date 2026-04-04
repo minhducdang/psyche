@@ -160,3 +160,69 @@ The developmental science (Kagan on behavioral inhibition, Rothbart/Bates on tem
 - Role overlay is additive over temperament, not replacement
 - Experience history is empty at initialization — no fabricated history
 - Seed dimensions must remain inspectable: any implementer must be able to read the seed values and understand their initialization rationale
+
+---
+
+## Seed Confidence and the Update Rule
+
+Not all seed values carry the same confidence. A seed derived from an explicit, repeated signal in the identity source is more reliable than one inferred from indirect evidence. The schema must carry this distinction — not to make the agent second-guess itself, but to weight experiential updates correctly.
+
+**Updated TemperamentSeed schema:**
+```
+TemperamentSeed {
+  dimensions: {
+    exploration_curiosity:    { value: float, confidence: "high" | "medium" | "low" }
+    threat_sensitivity:       { value: float, confidence: "high" | "medium" | "low" }
+    reactivity_intensity:     { value: float, confidence: "high" | "medium" | "low" }
+    persistence_frustration:  { value: float, confidence: "high" | "medium" | "low" }
+    approach_withdrawal:      { value: float, confidence: "high" | "medium" | "low" }
+    regulation_baseline:      { value: float, confidence: "high" | "medium" | "low" }
+  }
+  source_rationale:  string    // one sentence per dimension explaining the derivation
+  derived_from:      string    // what source was used (e.g. "SOUL.md v2.0 2026-04-04")
+}
+```
+
+**Confidence-weighted update rule:**
+
+| Seed confidence | Evidence required to shift value by ±0.05 | Max shift without governance review |
+|----------------|------------------------------------------|-------------------------------------|
+| `high` | ≥8 Dream passes with consistent direction | ±0.15 from init |
+| `medium` | ≥5 Dream passes with consistent direction | ±0.20 from init |
+| `low` | ≥3 Dream passes with consistent direction | ±0.25 from init |
+
+Lower-confidence seeds are more revisable — they accept smaller counter-evidence before shifting, because the original derivation was weaker. Higher-confidence seeds require sustained contradiction before the framework adjusts them.
+
+**Within-range variation is meaningful.** An `approach_withdrawal` of 0.82 (Dev) and 0.57 (Oz) are both valid and different. The framework must not compress these into a shared archetype ("both are high-regulation, therefore similar"). The dimensions interact — a high-persistence agent with high threat sensitivity (Oz: 0.90, 0.88) has a fundamentally different profile from a high-persistence agent with low threat sensitivity (Dev: 0.91, 0.48). Implementation must preserve and surface these distinctions, not average them away.
+
+---
+
+## Reference: Derived Team Seeds
+
+The following seeds were derived from SOUL.md files for the current team agents. They are starting points, not fixed truths. Source rationale and derivation date are preserved for auditability.
+
+Full derivation evidence: `../../research/TEAM-TEMPERAMENT-SEEDS.md`
+
+**Cross-agent seed table:**
+
+| Agent | curiosity | threat | reactivity | persistence | approach | regulation |
+|-------|----------:|-------:|-----------:|------------:|---------:|-----------:|
+| King  | 0.78 | 0.62 | 0.72 | 0.90 | 0.76 | 0.71 |
+| Joe   | 0.73 | 0.66 | 0.57 | 0.89 | 0.60 | 0.84 |
+| Dev   | 0.75 | 0.48 | 0.68 | 0.91 | 0.82 | 0.67 |
+| Alex  | 0.74 | 0.64 | 0.63 | 0.88 | 0.58 | 0.81 |
+| Ford  | 0.76 | 0.47 | 0.82 | 0.90 | 0.79 | 0.64 |
+| QAE   | 0.77 | 0.79 | 0.60 | 0.92 | 0.61 | 0.85 |
+| Oz    | 0.70 | 0.88 | 0.56 | 0.90 | 0.57 | 0.86 |
+| BA    | 0.72 | 0.71 | 0.54 | 0.84 | 0.59 | 0.87 |
+| Muse  | 0.74 | 0.58 | 0.80 | 0.87 | 0.68 | 0.69 |
+| Seer  | 0.79 | 0.74 | 0.77 | 0.86 | 0.63 | 0.78 |
+
+**Weaker-confidence dimensions (treat as more revisable):**
+- King: `regulation_baseline` — strong self-awareness present but certainty patterns also named
+- Dev: `threat_sensitivity` — text is much stronger on proactive clarity than on caution; lower value is relative
+- Muse: `approach_withdrawal` — internal processing before surfacing dissatisfaction tempers the score
+- Seer: `regulation_baseline` — convergence pull named as not always mastered
+
+All other dimensions in this set: medium-to-high confidence from explicit SOUL.md evidence.
+
