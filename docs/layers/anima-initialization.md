@@ -1,8 +1,6 @@
-# Anima Initialization Spec
+# Anima Initialization
 
-**Status:** SPEC v1.0  
-**Research basis:** `../research/INNATE-CHARACTER-RESEARCH.md` (2026-04-04), `../research/IMPL-RESEARCH.md` (2026-04-03)  
-**King APPROVED:** 2026-04-04
+Every Psyche agent begins with a defined starting point — not a blank slate, and not an arbitrary assignment. This document specifies what that starting point contains and how it changes over time.
 
 ---
 
@@ -48,7 +46,7 @@ TemperamentSeed {
 
 ## The Role Overlay
 
-Role is additive, not substitutive. A King-seeded Anima still has its temperament — the role layer shapes *expression*, not the underlying orientation.
+Role is additive, not substitutive. An agent with a high `threat_sensitivity` seed assigned to a research role will approach research cautiously — the role shapes the domain, the temperament shapes the style within it.
 
 ```
 RoleOverlay {
@@ -86,7 +84,7 @@ Seed modification trigger:
   THEN apply a bounded adjustment (recommend ±0.05 per cycle, capped at 0.2 from seed)
 ```
 
-**Cap rule:** Experience can move a seed value up to ±0.2 from its initialization value without a governed identity reflection. Beyond that, the shift is large enough to constitute a meaningful character change and should enter the Anima proposal/review process (as specified in `docs/layers/anima.md`).
+**Cap rule:** Experience can move a seed value up to ±0.2 from its initialization value without a governed identity reflection. Beyond that, the shift is large enough to constitute a meaningful character change and should enter the Anima proposal/review process (as specified in [anima.md](anima.md)).
 
 **What does NOT modify seed values:**
 - A single high-force impression (even a dramatic one)
@@ -162,11 +160,3 @@ The developmental science (Kagan on behavioral inhibition, Rothbart/Bates on tem
 - Role overlay is additive over temperament, not replacement
 - Experience history is empty at initialization — no fabricated history
 - Seed dimensions must remain inspectable: any implementer must be able to read the seed values and understand their initialization rationale
-
----
-
-## Revision History
-
-| Date | Author | Change |
-|------|--------|--------|
-| 2026-04-04 | Joe | v1.0 — initial spec. Based on Alex's INNATE-CHARACTER-RESEARCH.md + IMPL-RESEARCH.md Anima contract. King's three notes preserved: seeded≠fixed, 6 dimensions as schema fields, role overlay is additive. |
