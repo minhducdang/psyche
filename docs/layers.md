@@ -5,7 +5,7 @@
 
 Psyche starts from a simple claim: if an agent is going to develop judgment, memory, instinct, and identity cannot all live in one undifferentiated blob. These six layers name the distinct functions an agent needs if it is going to change coherently instead of just accumulate more context.
 
-Think of it like a human mind. When you see something, your eyes aren't the same thing as your memory. Your memory isn't the same thing as your judgment. Your judgment isn't the same thing as your instincts. Each faculty does a distinct job — and when they work together, you can learn, grow, and act coherently over time. Psyche gives AI agents the same separation.
+Think of it like a human mind. When you see something, your eyes aren't the same thing as your memory. Your memory isn't the same thing as your judgment. Your judgment isn't the same thing as your instincts. Each faculty does a distinct job — and when they work together, you can learn, grow, and act coherently over time. Psyche gives AI agents the same separation. None of these layers prescribe specific tools or technologies — each names a responsibility that can be fulfilled by any system appropriate for your constraints.
 
 ---
 

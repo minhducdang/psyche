@@ -32,6 +32,18 @@ Leonardo da Vinci already mapped the distinct faculties that make this possible 
 
 ---
 
+## Design Philosophy
+
+Psyche deliberately contains no implementation code.
+
+Technologies evolve — storage engines, retrieval systems, model providers, and scheduling frameworks change rapidly. A framework that prescribes specific tools becomes outdated within months.
+
+Psyche specifies responsibilities and contracts. What each layer must do, what boundaries it must respect, and what contracts it must honor with adjacent layers. How those responsibilities are fulfilled — which database, which embedding model, which scheduler — is your decision, made against your constraints, at the time you build.
+
+This means an AI agent reading this framework should be able to map the contracts to its own system and make implementation choices against its own constraints. The contracts tell you what to build. The technology choices are yours.
+
+---
+
 ## Architecture
 
 ![Psyche Architecture](docs/assets/bane-architecture.png)
