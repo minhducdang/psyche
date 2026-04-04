@@ -95,10 +95,10 @@ When an agent runs multiple simultaneous threads of work, each thread judges in 
 
 ## Status
 
-Core architecture specified. A working implementation exists for the team that built this framework; a public reference implementation is in progress.
+Core architecture specified. Public reference implementation in progress.
 
 **Known open problems:**
-- **Observable adoption metrics** — the adoption test ("notices more, judges faster, needs less conscious effort") is behavioral, not quantitative. Measuring whether turn-100 behavior is actually better than turn-1 requires instrumentation not yet specified. This is the next research area.
+- **Observable adoption metrics** — the adoption test ("notices more, judges faster, needs less conscious effort") is behavioral, not quantitative. Measuring whether later behavior is actually better than earlier behavior requires instrumentation not yet specified. This is the next research area.
 - **Impression force calibration** — weight coefficients in the composite score are implementation-specific. Equal weights are a reasonable starting point; tuning requires behavioral data from your specific domain.
 - **Reference implementation** — a public implementation demonstrating the full cycle (Impression → Dream → Verification → Adoption) is in progress.
 
@@ -129,6 +129,8 @@ Core architecture specified. A working implementation exists for the team that b
 **The minimum viable Psyche:** a judgment layer that reads prior memory, writes revisable memory, and can mark a correction on the next turn. Without the correction piece, the agent remembers — but it does not yet learn.
 
 **Cold start:** A new agent cannot learn from experience until it has some experience to draw from. Early behavior will reflect its starting identity more than past learning. The first set of interactions creates short-term memory; the first consolidation cycle turns that into usable experience.
+
+**Before building all six layers:** Prove value first. A simple RAG + tool-calling + evaluation loop can demonstrate whether the judgment-growth loop produces measurable improvement in your domain. Build Senso Comune and Memoria first. If the agent behaves measurably better after repeated use than it did at the beginning, extend to the remaining layers. Psyche's ambition is high — scope your MVP to match what you can validate.
 
 **The observable signal you are building toward:** the agent responds differently to the same situation on turn 100 than it did on turn 1, in a way that was not explicitly programmed. If that is not happening, you have built a logging system. Keep building.
 
