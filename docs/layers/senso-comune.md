@@ -45,6 +45,18 @@ JudgmentRecord {
 
 ---
 
+
+### Partial Output Handling
+
+If the reasoning layer returns a JudgmentRecord with missing required fields, the system must not treat it as a complete judgment. Required fields are: `output`, `action_mode`, `impression_force`, `memory_write_intent`. If any required field is absent:
+
+- Do not write to Memoria
+- Do not execute an action via Nervi
+- Set `action_mode = defer` and surface a retrieval/parsing error to the calling session
+- Log the partial record with a `parse_failed=true` flag for debugging — log as a partial JudgmentRecord stub with this additional boolean field; do not store in Memoria
+
+Optional fields (`correction_targets`, `candidate_paths`, `verification_plan`) may be absent without triggering this rule — their absence means "none applicable."
+
 ## Impression Force — Composite Score
 
 *Do not reduce this to a single signal.* "Retrieval relevance" without decomposition becomes a black box that nobody can tune or debug.
