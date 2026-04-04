@@ -18,7 +18,7 @@ Regardless of technology:
 
 ## The Essential Record Schema
 
-**Preserved verbatim per King's review:**
+
 ```
 MemoryRecord {
   memory_id
@@ -73,7 +73,7 @@ WORKING MEMORY (recent, fast-fading)
 
 ## Correction Chains — The Mechanism That Makes Memory Revisable
 
-*Preserved verbatim per King's review.*
+
 
 Correction must not delete the old record. A growth architecture needs to know how the agent was wrong, not just what it currently believes.
 
@@ -131,6 +131,33 @@ Periodic review then evaluates candidates in context — checking whether the cu
 | Review-triggered | Periodic evaluation with multiple signals | Strongest fit; more overhead |
 
 ---
+
+
+## MemoryFragment — The Retrieval Form
+
+When Imprensiva retrieves from Memoria, it receives `MemoryFragment` objects — a projection of `MemoryRecord` containing the fields needed for SC judgment. Implementers must not confuse the stored form (`MemoryRecord`) with the retrieved form (`MemoryFragment`).
+
+```
+MemoryFragment {
+  memory_id
+  content
+  summary
+  tier               // working | life_xp | wisdom
+  impression_force   // significance score at time of write
+  emotional_tags[]   // affect associated with this memory
+  is_correction      // true if this record corrects a prior one
+  supersedes_id      // linked correction target (if is_correction)
+  confidence         // how well-verified is this record?
+  created_at
+  last_retrieved_at
+  retrieval_score    // composite score from retrieval ranking
+  degraded           // true if retrieved via fallback (lower-confidence method)
+}
+```
+
+`MemoryFragment` is read-only. SC receives it and uses it for judgment; it cannot write to it directly. Mutations go through SC → `memory_write_intent` → Memoria write path.
+
+`degraded = true` means this fragment was retrieved via a fallback method (e.g., keyword match rather than semantic similarity) — SC should treat it as advisory, not authoritative.
 
 ## Implementation Pattern
 

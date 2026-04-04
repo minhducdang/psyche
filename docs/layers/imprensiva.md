@@ -31,7 +31,8 @@ ImpressionPacket {
   identity_snapshot:      IdentitySnapshot // from Anima
   retrieved_memory:       MemoryFragment[]// ranked by retrieval score
   active_cognitive_state: CognitiveState[]// adjacent agent thread states (if multi-session)
-  available_patterns:     PatternRef[]    // Nervi patterns applicable in this context
+                                              // → CognitiveState schema: see docs/coherence.md
+  available_patterns:     PatternDescriptor[]    // Nervi patterns applicable in this context
   force_hints:            object          // pre-weighted salience signals from emotional state
   freshness:              object          // age and staleness flags for included fragments
 }
@@ -45,7 +46,7 @@ Senso Comune receives this packet and judges from it alone. It does not query th
 
 *Do not reduce this to a single similarity score.* A system that retrieves by semantic similarity alone cannot distinguish a highly relevant old memory from a recently relevant but semantically distant one. Without decomposition, the retrieval becomes a black box that cannot be tuned or debugged.
 
-**The composite score — preserved verbatim per King's review:**
+**The composite score:**
 ```
 retrieval_score =
   a * semantic_match        // embedding similarity to current input

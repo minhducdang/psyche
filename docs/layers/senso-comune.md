@@ -22,7 +22,7 @@ Regardless of technology:
 judge(ImpressionPacket) → JudgmentRecord
 ```
 
-**JudgmentRecord — preserved verbatim per King's review:**
+**JudgmentRecord:**
 ```
 JudgmentRecord {
   output                  // the agent's response or action
@@ -39,7 +39,7 @@ JudgmentRecord {
 **Why each field exists:**
 - `action_mode`: prevents downstream layers from inferring intent from prose
 - `impression_force`: tells MEMORIA what promotion pressure to apply
-- `memory_write_intent`: MEMORIA applies storage mechanics; SC decides significance only
+- `memory_write_intent`: MEMORIA applies storage mechanics; SC decides significance only. The value `wisdom_candidate` maps to the `wisdom` tier in Memoria — it signals a candidate for promotion review, not an immediate Wisdom write. Memoria's promotion cadence determines when the record actually reaches `wisdom` tier.
 - `correction_targets[]`: correction is a first-class signal, not a side effect
 - `candidate_paths[]`: parallel interpretation is a feature, not an edge case
 
