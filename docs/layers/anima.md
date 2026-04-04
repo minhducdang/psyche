@@ -104,3 +104,11 @@ Minimum viable Anima for a new implementation:
 4. A simple proposal log where reflection candidates are noted before any change is applied
 
 You do not need version history, complex governance, or automated review to start. You need the separation between "current identity" and "proposed change" to exist from day one. Adding history and automation later is straightforward. Repairing identity drift after it has happened is not.
+
+---
+
+## Initialization
+
+Anima does not start blank. It starts with a seeded temperament and a role overlay.
+
+→ [Anima Initialization Spec](anima-initialization.md) — the `TemperamentSeed + RoleOverlay + EmptyExperienceHistory` formula, six temperament dimensions, and how experience modifies seed values over time.
