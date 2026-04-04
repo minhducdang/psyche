@@ -34,7 +34,7 @@ Leonardo da Vinci already mapped the distinct faculties that make this possible 
 
 ## Architecture
 
-![Psyche Architecture](docs/assets/bane-architecture.svg)
+![Psyche Architecture](docs/assets/bane-architecture.png)
 
 ---
 
