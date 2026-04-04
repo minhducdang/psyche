@@ -35,6 +35,8 @@ ImpressionPacket {
   available_patterns:     PatternDescriptor[]    // Nervi patterns applicable in this context
   force_hints:            object          // pre-weighted salience signals from emotional state
   freshness:              object          // age and staleness flags for included fragments
+  retrieval_confidence:   float           // 0.0–1.0; how complete is the retrieved context?
+  action_mode_hint:       string | null   // "proceed" | "defer" | null — Imprensiva recommendation to SC; SC may override
 }
 ```
 
@@ -109,6 +111,28 @@ Every item in `retrieved_memory` and `active_cognitive_state` must carry enough 
 Without provenance, SC cannot distinguish a verified pattern from a speculative one written last session. Both would appear as "retrieved memory" with no way to differentiate.
 
 ---
+
+
+## Retrieval Confidence
+
+If retrieval returns sparse or low-quality results, Senso Comune must know — otherwise it judges on incomplete context without being aware of the gap.
+
+**`retrieval_confidence`** is set by Imprensiva at assembly time:
+
+```
+retrieval_confidence = average_retrieval_score × (fragments_retrieved / max_fragments)
+```
+
+Where:
+- `average_retrieval_score` — mean similarity/relevance score across retrieved fragments (0.0–1.0)
+- `fragments_retrieved` — number of fragments actually returned by the retrieval query
+- `max_fragments` — the configured maximum fragments to retrieve (implementer-defined cap, e.g. 10)
+
+If `fragments_retrieved = 0`, then `retrieval_confidence = 0.0`. If all fragments score highly and the cap is reached, `retrieval_confidence` approaches 1.0.
+
+**Deferral rule:** If `retrieval_confidence < threshold` (recommended default: `0.4`), Imprensiva should set `action_mode_hint = defer` in the ImpressionPacket. SC receives this hint and must decide whether to proceed with incomplete context or explicitly defer. SC may override the defer hint if the current action mode does not depend on prior memory (e.g., a purely reactive response).
+
+**Why this matters:** A retrieval miss is invisible to SC unless Imprensiva signals it. Without this signal, SC proceeds as if it has full context when it may have none. The agent can then make confident incorrect decisions based on an empty retrieval result.
 
 ## Implementation Pattern
 

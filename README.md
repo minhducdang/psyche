@@ -97,6 +97,8 @@ When an agent runs multiple simultaneous threads of work, each thread judges in 
 
 Core architecture specified. Public reference implementation in progress.
 
+→ [How to measure whether Psyche is working](docs/evaluation.md)
+
 **Known open problems:**
 - **Observable adoption metrics** — the adoption test ("notices more, judges faster, needs less conscious effort") is behavioral, not quantitative. Measuring whether later behavior is actually better than earlier behavior requires instrumentation not yet specified. This is the next research area.
 - **Impression force calibration** — weight coefficients in the composite score are implementation-specific. Equal weights are a reasonable starting point; tuning requires behavioral data from your specific domain.
