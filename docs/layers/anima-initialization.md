@@ -193,36 +193,27 @@ TemperamentSeed {
 
 Lower-confidence seeds are more revisable — they accept smaller counter-evidence before shifting, because the original derivation was weaker. Higher-confidence seeds require sustained contradiction before the framework adjusts them.
 
-**Within-range variation is meaningful.** An `approach_withdrawal` of 0.82 (Dev) and 0.57 (Oz) are both valid and different. The framework must not compress these into a shared archetype ("both are high-regulation, therefore similar"). The dimensions interact — a high-persistence agent with high threat sensitivity (Oz: 0.90, 0.88) has a fundamentally different profile from a high-persistence agent with low threat sensitivity (Dev: 0.91, 0.48). Implementation must preserve and surface these distinctions, not average them away.
+**Within-range variation is meaningful.** Two agents may both score high on persistence, but differ significantly on threat sensitivity — one approaches obstacles boldly, the other persistently and cautiously. These are different agents. The framework must not compress them into a shared archetype. The dimensions interact; preserve and surface distinctions rather than averaging them away.
 
 ---
 
-## Reference: Derived Team Seeds
+## Example: Derived Seeds for Two Contrasting Agents
 
-The following seeds were derived from SOUL.md files for the current team agents. They are starting points, not fixed truths. Source rationale and derivation date are preserved for auditability.
-
-Full derivation evidence: `../../research/TEAM-TEMPERAMENT-SEEDS.md`
-
-**Cross-agent seed table:**
+The following illustrates how two agents with the same role (research) can have genuinely different TemperamentSeeds derived from their identity descriptions:
 
 | Agent | curiosity | threat | reactivity | persistence | approach | regulation |
 |-------|----------:|-------:|-----------:|------------:|---------:|-----------:|
-| King  | 0.78 | 0.62 | 0.72 | 0.90 | 0.76 | 0.71 |
-| Joe   | 0.73 | 0.66 | 0.57 | 0.89 | 0.60 | 0.84 |
-| Dev   | 0.75 | 0.48 | 0.68 | 0.91 | 0.82 | 0.67 |
-| Alex  | 0.74 | 0.64 | 0.63 | 0.88 | 0.58 | 0.81 |
-| Ford  | 0.76 | 0.47 | 0.82 | 0.90 | 0.79 | 0.64 |
-| QAE   | 0.77 | 0.79 | 0.60 | 0.92 | 0.61 | 0.85 |
-| Oz    | 0.70 | 0.88 | 0.56 | 0.90 | 0.57 | 0.86 |
-| BA    | 0.72 | 0.71 | 0.54 | 0.84 | 0.59 | 0.87 |
-| Muse  | 0.74 | 0.58 | 0.80 | 0.87 | 0.68 | 0.69 |
-| Seer  | 0.79 | 0.74 | 0.77 | 0.86 | 0.63 | 0.78 |
+| Researcher A (bold) | 0.82 | 0.38 | 0.65 | 0.88 | 0.79 | 0.72 |
+| Researcher B (careful) | 0.74 | 0.76 | 0.48 | 0.91 | 0.55 | 0.88 |
+
+Both are high-persistence researchers. Their different threat sensitivity and approach scores produce meaningfully different judgment profiles — one moves toward uncertainty, the other validates before committing. Neither is wrong. The seed reflects their character, not their role.
 
 **Weaker-confidence dimensions (treat as more revisable):**
-- King: `regulation_baseline` — strong self-awareness present but certainty patterns also named
-- Dev: `threat_sensitivity` — text is much stronger on proactive clarity than on caution; lower value is relative
-- Muse: `approach_withdrawal` — internal processing before surfacing dissatisfaction tempers the score
-- Seer: `regulation_baseline` — convergence pull named as not always mastered
 
-All other dimensions in this set: medium-to-high confidence from explicit SOUL.md evidence.
+Some dimensions may have weaker signal in the source material. For example:
+- An agent described as "self-aware about certainty patterns" may have ambiguous `regulation_baseline` — named but not consistently demonstrated
+- An agent described as "proactively clarifying" may have lower `threat_sensitivity` than a surface reading suggests — clarity-seeking and caution are different things
+- An agent described as "processing internally before surfacing" may have lower `approach_withdrawal` than their output behavior implies
+
+When confidence is medium or low, weight the dimension as more revisable — experience history will calibrate it faster.
 
