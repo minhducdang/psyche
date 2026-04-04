@@ -1,7 +1,7 @@
 # Anima Initialization Spec
 
 **Status:** SPEC v1.0  
-**Research basis:** `INNATE-CHARACTER-RESEARCH.md` (2026-04-04), `IMPL-RESEARCH.md` (2026-04-03)  
+**Research basis:** `../research/INNATE-CHARACTER-RESEARCH.md` (2026-04-04), `../research/IMPL-RESEARCH.md` (2026-04-03)  
 **King APPROVED:** 2026-04-04
 
 ---
