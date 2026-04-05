@@ -139,3 +139,28 @@ Core architecture specified. Public reference implementation in progress.
 ---
 
 *Grounded in Leonardo da Vinci's notebooks. Extended by predictive coding, constructive episodic simulation, expertise research, and cognitive science.*
+
+---
+
+## Benchmark Results
+
+We benchmarked Psyche's structured correction chain against flat semantic memory retrieval (mem0-equivalent) on 98 belief-revision-sensitive tasks across four mistake classes: API contract (AC), policy correction (PC), boundary reasoning (BR), and fact supersession with downstream consequences (FS).
+
+**Setup:** Both conditions used the same task set, same LLM, same instrumentation, and isolated memory stores. Condition C used Psyche's correction chain (structured records with `belief_id`, `supersedes_id`, active/inactive state, prompt-conditioned retrieval). Condition D used flat semantic memory retrieval with equivalent context window and system framing.
+
+**Results (98 episodes, parity-restored harness):**
+
+| Metric                         | Psyche (C) | Flat memory (D) |
+| ------------------------------ | ---------- | --------------- |
+| Success rate                   | 86.7%      | 75.5%           |
+| Repeated mistake rate          | 13.4%      | 25.5%           |
+| Verification burden            | 1.31       | 1.56            |
+| Avg attempts to pass           | 1.05       | 1.09            |
+| BR success (belief revision)   | 75%        | 62%             |
+| FS success (fact supersession) | 72%        | 44%             |
+
+The largest advantage appeared on belief-revision and fact-supersession tasks — exactly the classes where old beliefs must be actively superseded rather than merely retrieved alongside new information. Flat memory retrieval could surface relevant prior information but produced worse final decisions when competing memories lacked explicit supersession state.
+
+**Scope:** Single task set, single domain, self-run benchmark, 98 episodes. This result supports the correction-chain mechanism; it is not a general claim that Psyche outperforms all memory systems in all domains.
+
+→ [Full benchmark report and raw data](https://github.com/cuihuibot/buddy-team/tree/main/projects/psyche-eval-001/report)
