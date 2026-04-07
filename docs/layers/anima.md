@@ -112,3 +112,11 @@ You do not need version history, complex governance, or automated review to star
 Anima does not start blank. It starts with a seeded temperament and a role overlay.
 
 → [Anima Initialization Spec](anima-initialization.md) — the `TemperamentSeed + RoleOverlay + EmptyExperienceHistory` formula, six temperament dimensions, and how experience modifies seed values over time.
+
+---
+
+## Motivation Engine
+
+Anima stores what the agent fundamentally wants. How that wanting becomes directed pursuit, curiosity, and self-directed growth is specified separately.
+
+→ [Anima Motivation Engine Spec](anima-motivation-engine.md) — the boundary definition, runtime protocol, and adaptation vs. evolution threshold rule.
