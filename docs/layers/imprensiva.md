@@ -37,6 +37,8 @@ ImpressionPacket {
   freshness:              object          // age and staleness flags for included fragments
   retrieval_confidence:   float           // 0.0–1.0; how complete is the retrieved context?
   action_mode_hint:       string | null   // "proceed" | "defer" | null — Imprensiva recommendation to SC; SC may override
+  motivation_hint: { direction: string, strength: float } | null
+                              // Set by Motivation Engine; null if mode != explore or strength < 0.3
 }
 ```
 
